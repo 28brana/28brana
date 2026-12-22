@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="t d">
+<title id="t">Build a snowman together</title>
+<desc id="d">A shared snowman built one piece at a time by GitHub visitors. Nothing built yet. First up: the bottom snowball. 0 snowmen built so far.</desc>
+<style>
+text{font-family:'Avenir Next',Avenir,'Segoe UI Variable Display','Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif;fill:#0E2C47}
+.h{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.s{font-size:18px;fill:#1F4A6B}
+.n{font-size:44px;font-weight:700;fill:#1F78B4}
+.d{animation:fall 16s linear infinite}
+.pulse{animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes fall{to{transform:translateY(880px)}}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><g id="fl" stroke-linecap="round" fill="none" stroke-width="1.6"><path transform="rotate(0)" d="M0 0V-10M0 -5.5L-3 -8.5M0 -5.5L3 -8.5"/><path transform="rotate(60)" d="M0 0V-10M0 -5.5L-3 -8.5M0 -5.5L3 -8.5"/><path transform="rotate(120)" d="M0 0V-10M0 -5.5L-3 -8.5M0 -5.5L3 -8.5"/><path transform="rotate(180)" d="M0 0V-10M0 -5.5L-3 -8.5M0 -5.5L3 -8.5"/><path transform="rotate(240)" d="M0 0V-10M0 -5.5L-3 -8.5M0 -5.5L3 -8.5"/><path transform="rotate(300)" d="M0 0V-10M0 -5.5L-3 -8.5M0 -5.5L3 -8.5"/></g>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E2F0FA"/><stop offset="1" stop-color="#A9D0EC"/></linearGradient>
+<clipPath id="c"><rect width="900" height="440" rx="14"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="900" height="440" fill="url(#sky)"/>
+<circle cx="820" cy="70" r="30" fill="#FFF6DC"/>
+<path d="M0 340L110 290L230 325L340 285L470 320L600 280L720 322L830 290L900 310V440H0Z" fill="#C3DDEF"/>
+<path d="M0 378Q450 348 900 378V440H0Z" fill="#FFFFFF"/>
+
+<g transform="translate(450 368)"><g class="pulse"><circle cy="-50" r="50" fill="none" stroke="#1F78B4" stroke-width="2.5" stroke-dasharray="6 5"/></g></g>
+<use href="#fl" class="d" style="animation-duration:12s" transform="translate(0 -440) scale(0.5)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:17s" transform="translate(137 -351) scale(0.75)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:13s" transform="translate(274 -262) scale(1)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:18s" transform="translate(411 -173) scale(0.625)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:14s" transform="translate(548 -84) scale(0.875)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:19s" transform="translate(685 -435) scale(0.5)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:15s" transform="translate(822 -346) scale(0.75)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:20s" transform="translate(59 -257) scale(1)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:16s" transform="translate(196 -168) scale(0.625)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:12s" transform="translate(333 -79) scale(0.875)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:17s" transform="translate(470 -430) scale(0.5)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:13s" transform="translate(607 -341) scale(0.75)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:18s" transform="translate(744 -252) scale(1)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:14s" transform="translate(881 -163) scale(0.625)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:19s" transform="translate(118 -74) scale(0.875)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:15s" transform="translate(255 -425) scale(0.5)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:20s" transform="translate(392 -336) scale(0.75)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:16s" transform="translate(529 -247) scale(1)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:12s" transform="translate(666 -158) scale(0.625)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:17s" transform="translate(803 -69) scale(0.875)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:13s" transform="translate(40 -420) scale(0.5)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:18s" transform="translate(177 -331) scale(0.75)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:14s" transform="translate(314 -242) scale(1)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:19s" transform="translate(451 -153) scale(0.625)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:15s" transform="translate(588 -64) scale(0.875)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:20s" transform="translate(725 -415) scale(0.5)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:16s" transform="translate(862 -326) scale(0.75)" stroke="#FFFFFF" opacity=".75"/><use href="#fl" class="d" style="animation-duration:12s" transform="translate(99 -237) scale(1)" stroke="#FFFFFF" opacity=".75"/>
+<text x="34" y="56" class="h">Build a snowman together</text>
+<text x="34" y="86" class="s">Snowman #1. Nothing built yet. First up: the bottom snowball.</text>
+<text x="866" y="388" class="n" text-anchor="end">0</text>
+<text x="866" y="414" class="s" text-anchor="end">snowmen built</text>
+<text x="34" y="414" class="s">0 pieces placed by 0 people</text>
+</g>
+</svg>
