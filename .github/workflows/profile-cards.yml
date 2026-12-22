@@ -1,0 +1,106 @@
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 02:00 IST every day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/profile-cards.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: stats card (dark)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
+        continue-on-error: true
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&title_color=8FD0F7&text_color=F4FAFF&icon_color=8FD0F7&bg_color=12283F&border_color=2F5578&show_icons=true&hide_rank=true
+          path: profile/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: top-langs card (dark)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
+        continue-on-error: true
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&title_color=8FD0F7&text_color=F4FAFF&icon_color=8FD0F7&bg_color=12283F&border_color=2F5578&layout=compact&langs_count=6
+          path: profile/top-langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: streak card (dark)
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1
+        continue-on-error: true
+        with:
+          options: user=${{ github.repository_owner }}&background=12283F&border=2F5578&stroke=2F5578&ring=8FD0F7&fire=8FD0F7&currStreakNum=F4FAFF&sideNums=F4FAFF&currStreakLabel=8FD0F7&sideLabels=F4FAFF&dates=BFD8EC&timezone=Asia/Kolkata
+          path: profile/streak-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: stats card (light)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
+        continue-on-error: true
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&title_color=1F78B4&text_color=0E2C47&icon_color=1F78B4&bg_color=F3F9FE&border_color=B5D3E8&show_icons=true&hide_rank=true
+          path: profile/stats-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: top-langs card (light)
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2
+        continue-on-error: true
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&title_color=1F78B4&text_color=0E2C47&icon_color=1F78B4&bg_color=F3F9FE&border_color=B5D3E8&layout=compact&langs_count=6
+          path: profile/top-langs-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: "true"
+
+      - name: streak card (light)
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1
+        continue-on-error: true
+        with:
+          options: user=${{ github.repository_owner }}&background=F3F9FE&border=B5D3E8&stroke=B5D3E8&ring=1F78B4&fire=1F78B4&currStreakNum=0E2C47&sideNums=0E2C47&currStreakLabel=1F78B4&sideLabels=0E2C47&dates=1F4A6B&timezone=Asia/Kolkata
+          path: profile/streak-light.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        continue-on-error: true
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            profile/snake-light.svg?color_snake=#0E2C47&color_dots=#E4F0F9,#B5D9F0,#7DBCE3,#3F93CB,#1F6A9F
+            profile/snake-dark.svg?color_snake=#FFFFFF&color_dots=#16304C,#28557C,#4286B4,#6DB5E2,#B9E2FA
+
+      - name: LeetCode card
+        continue-on-error: true
+        run: |
+          get() {
+            curl -fsSL --retry 3 --max-time 60 "https://leetcard.jacoblin.cool/28brana?ext=heatmap&animation=false&colors=$2" -o /tmp/card.svg
+            grep -q "<svg" /tmp/card.svg && cp /tmp/card.svg "profile/leetcode-$1.svg"
+          }
+          get dark 12283F,2F5578,F4FAFF,BFD8EC,8FD0F7,7FD6C2,FFC76B,F58F8F
+          get light F3F9FE,B5D3E8,0E2C47,1F4A6B,1F78B4,1E8A73,B87400,C0392B
+
+      - name: Commit updated cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile
+          git diff --cached --quiet && exit 0
+          git commit -m "Update profile cards"
+          git push
